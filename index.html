@@ -1,0 +1,1096 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kunjung Wangi — Souvenir Parfum Pernikahan & Acara Spesial</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Cormorant Garamond (Serif) & Plus Jakarta Sans (Sans-serif) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap"
+    rel="stylesheet"
+  />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            emeraldBrand: '#174C38',
+            forestDeep: '#103B2C',
+            softWhite: '#FFFFFF',
+            ivoryBrand: '#F8F8F0',
+            sageBrand: '#DCE8DC',
+            sageSoft: '#ECF3EC',
+            mutedGold: '#B9A477',
+            goldSoft: '#D8CBAF',
+          },
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    /* Global base styles */
+    body {
+      background-color: #FFFFFF;
+      color: #174C38;
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* Hide scrollbar while opening screen is active */
+    body.opening-active {
+      overflow: hidden;
+    }
+
+    /* ===== Opening Screen Peacock Feathers ===== */
+    #opening-screen {
+      background: radial-gradient(circle at 50% 45%, #174C38 0%, #103B2C 62%, #0B2A1F 100%);
+      transition: opacity 1s cubic-bezier(0.22, 1, 0.36, 1), visibility 1s ease;
+    }
+
+    #opening-screen.is-leaving {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .feather-btn {
+      position: absolute;
+      bottom: -8%;
+      left: 50%;
+      transform-origin: 50% 96%;
+      background: transparent;
+      border: none;
+      padding: 0;
+      cursor: pointer;
+      outline: none;
+      -webkit-tap-highlight-color: transparent;
+      transition:
+        transform 1.05s cubic-bezier(0.22, 1, 0.36, 1),
+        filter 0.4s ease,
+        opacity 0.7s ease;
+      will-change: transform, opacity;
+    }
+
+    .feather-inner {
+      display: block;
+      transform-origin: 50% 96%;
+      animation: featherSway var(--sway-dur, 6s) ease-in-out infinite alternate;
+      animation-delay: var(--sway-delay, 0s);
+    }
+
+    @keyframes featherSway {
+      0% {
+        transform: rotate(-1.6deg) translateY(0px);
+      }
+      100% {
+        transform: rotate(1.8deg) translateY(-6px);
+      }
+    }
+
+    .feather-btn:hover .feather-svg,
+    .feather-btn:focus-visible .feather-svg {
+      filter: drop-shadow(0 0 18px rgba(185, 164, 119, 0.55));
+    }
+
+    .feather-btn:hover {
+      z-index: 20;
+    }
+
+    /* When a feather is clicked to open the site */
+    #opening-screen.is-opening .feather-btn:not(.is-selected) {
+      opacity: 0.12;
+      transform: translateX(-50%) rotate(var(--spread-angle, 0deg)) scale(0.88);
+    }
+
+    /* Phase 1 & 2: Fly up -> Fall & expand to cover screen */
+    #opening-screen.is-opening .feather-btn.is-selected {
+      z-index: 40;
+      animation: featherFlyFallCover 1.55s cubic-bezier(0.25, 0.9, 0.35, 1) forwards;
+      filter: drop-shadow(0 0 36px rgba(185, 164, 119, 0.65));
+    }
+
+    @keyframes featherFlyFallCover {
+      0% {
+        transform: translateX(-50%) rotate(0deg) translateY(0vh) scale(1);
+        opacity: 1;
+      }
+      38% {
+        transform: translateX(-46%) rotate(-10deg) translateY(-58vh) scale(1.12);
+        opacity: 1;
+      }
+      54% {
+        transform: translateX(-54%) rotate(8deg) translateY(-48vh) scale(1.24);
+        opacity: 1;
+      }
+      85% {
+        transform: translateX(-50%) rotate(2deg) translateY(10vh) scale(5.4);
+        opacity: 0.98;
+      }
+      100% {
+        transform: translateX(-50%) rotate(0deg) translateY(16vh) scale(7.2);
+        opacity: 0;
+      }
+    }
+
+    /* Phase 3: "Cling" golden-white shimmer flash */
+    #cling-flash {
+      pointer-events: none;
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      opacity: 0;
+      background:
+        radial-gradient(circle at 50% 50%, #FFFFFF 0%, #F8F8F0 28%, rgba(185, 164, 119, 0.65) 55%, rgba(23, 76, 56, 0) 85%);
+    }
+
+    #cling-flash.is-active {
+      animation: clingShimmer 0.95s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes clingShimmer {
+      0% {
+        opacity: 0;
+        transform: scale(0.45);
+      }
+      35% {
+        opacity: 1;
+        transform: scale(1.18);
+      }
+      100% {
+        opacity: 0;
+        transform: scale(1.65);
+      }
+    }
+
+    /* Scroll Reveal Animations */
+    .reveal {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1), transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Product card hover polish */
+    .product-card {
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease, border-color 0.35s ease;
+    }
+    .product-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 18px 40px -20px rgba(23, 76, 56, 0.16);
+      border-color: rgba(185, 164, 119, 0.55);
+    }
+
+    /* Subtle luminous botanical glow in Hero */
+    .hero-bg {
+      background:
+        radial-gradient(circle at 82% 24%, rgba(220, 232, 220, 0.65) 0%, rgba(220, 232, 220, 0) 48%),
+        radial-gradient(circle at 12% 78%, rgba(248, 248, 240, 0.95) 0%, rgba(255, 255, 255, 0) 55%),
+        linear-gradient(180deg, #FFFFFF 0%, #F8F8F0 65%, #EFF4EE 100%);
+    }
+
+    /* Modal animation */
+    .modal-backdrop {
+      transition: opacity 0.3s ease;
+    }
+    .modal-panel {
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.35s ease;
+    }
+
+    /* Custom subtle scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #F8F8F0;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #DCE8DC;
+      border-radius: 999px;
+      border: 2px solid #F8F8F0;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #B9A477;
+    }
+  </style>
+</head>
+<body class="opening-active antialiased selection:bg-sageBrand selection:text-forestDeep">
+
+  <!-- =========================================================
+       OPENING SCREEN — INTERAKSI BULU MERAK
+       Tidak ada tombol "Enter/Mulai". Klik langsung salah satu bulu merak.
+       ========================================================= -->
+  <div id="opening-screen" class="fixed inset-0 z-50 flex flex-col items-center justify-between overflow-hidden px-4 pt-12 pb-6 sm:pt-16">
+    <!-- Subtle decorative gold frame -->
+    <div class="pointer-events-none fixed inset-4 sm:inset-6 rounded-3xl border border-mutedGold/20"></div>
+
+    <!-- Subtle top ambient light -->
+    <div class="pointer-events-none absolute -top-24 left-1/2 h-72 w-72 -translate-x-1/2 rounded-full bg-sageBrand/10 blur-3xl"></div>
+
+    <!-- Brand text identity (No logo) -->
+    <div id="opening-text" class="relative z-30 text-center transition-all duration-700">
+      <p class="font-serif text-3xl sm:text-5xl tracking-[0.14em] text-ivoryBrand font-normal">
+        Kunjung Wangi
+      </p>
+      <div class="mx-auto my-3 h-px w-12 bg-mutedGold/60"></div>
+      <p class="font-serif italic text-base sm:text-xl text-sageBrand/90 tracking-wide">
+        A little fragrance, a beautiful memory.
+      </p>
+    </div>
+
+    <!-- Interactive Peacock Feathers Fan -->
+    <div class="relative h-[62vh] sm:h-[68vh] w-full max-w-4xl" aria-label="Pilih salah satu bulu merak untuk membuka website">
+      <!-- Feather 1 (Far Left) -->
+      <button type="button" class="feather-btn w-[125px] sm:w-[165px]" style="--base-angle: -34deg; --spread-angle: -52deg; --sway-dur: 6.4s; --sway-delay: -0.4s; transform: translateX(-50%) rotate(-34deg);" aria-label="Buka website dengan bulu merak kiri">
+        <span class="feather-inner">
+          <svg class="feather-svg h-auto w-full drop-shadow-2xl" viewBox="0 0 180 420" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M90 412 C88 310 88 180 90 42" stroke="#B9A477" stroke-width="2.2" stroke-linecap="round"/>
+            <path d="M90 360 C55 315 32 250 38 175 C43 108 66 56 90 22 C114 56 137 108 142 175 C148 250 125 315 90 360 Z" fill="url(#fGrad1)" opacity="0.92"/>
+            <path d="M90 315 C64 268 48 214 52 158 C56 112 72 72 90 42 C108 72 124 112 128 158 C132 214 116 268 90 315 Z" fill="url(#fGradInner)" opacity="0.55"/>
+            <ellipse cx="90" cy="112" rx="33" ry="44" fill="#B9A477" opacity="0.88"/>
+            <ellipse cx="90" cy="114" rx="25" ry="34" fill="#174C38"/>
+            <ellipse cx="90" cy="117" rx="17" ry="23" fill="#2A7A68"/>
+            <ellipse cx="90" cy="120" rx="10" ry="13" fill="#0D2B22"/>
+            <circle cx="86" cy="115" r="2.6" fill="#F8F8F0" opacity="0.85"/>
+          </svg>
+        </span>
+      </button>
+
+      <!-- Feather 2 (Mid Left) -->
+      <button type="button" class="feather-btn w-[135px] sm:w-[178px]" style="--base-angle: -17deg; --spread-angle: -34deg; --sway-dur: 5.8s; --sway-delay: -1.1s; transform: translateX(-50%) rotate(-17deg);" aria-label="Buka website dengan bulu merak tengah kiri">
+        <span class="feather-inner">
+          <svg class="feather-svg h-auto w-full drop-shadow-2xl" viewBox="0 0 180 420" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M90 412 C89 310 89 175 90 36" stroke="#D8CBAF" stroke-width="2.4" stroke-linecap="round"/>
+            <path d="M90 362 C52 316 28 248 35 170 C41 102 65 50 90 18 C115 50 139 102 145 170 C152 248 128 316 90 362 Z" fill="url(#fGrad2)" opacity="0.95"/>
+            <path d="M90 322 C60 272 44 214 48 156 C52 108 70 66 90 38 C110 66 128 108 132 156 C136 214 120 272 90 322 Z" fill="url(#fGradInner)" opacity="0.5"/>
+            <ellipse cx="90" cy="108" rx="35" ry="46" fill="#C9B68B" opacity="0.92"/>
+            <ellipse cx="90" cy="110" rx="27" ry="36" fill="#1C5C45"/>
+            <ellipse cx="90" cy="113" rx="18" ry="24" fill="#328E78"/>
+            <ellipse cx="90" cy="116" rx="10.5" ry="13.5" fill="#0B261E"/>
+            <circle cx="86" cy="111" r="2.8" fill="#FFFFFF" opacity="0.88"/>
+          </svg>
+        </span>
+      </button>
+
+      <!-- Feather 3 (Center) -->
+      <button type="button" class="feather-btn z-10 w-[148px] sm:w-[196px]" style="--base-angle: 0deg; --spread-angle: 0deg; --sway-dur: 5.2s; --sway-delay: 0s; transform: translateX(-50%) rotate(0deg) translateY(-4%);" aria-label="Buka website dengan bulu merak tengah">
+        <span class="feather-inner">
+          <svg class="feather-svg h-auto w-full drop-shadow-2xl" viewBox="0 0 180 420" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="fGrad1" x1="90" y1="22" x2="90" y2="360" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#3E8E76" />
+                <stop offset="48%" stop-color="#1E6049" />
+                <stop offset="100%" stop-color="#103B2C" stop-opacity="0.2" />
+              </linearGradient>
+              <linearGradient id="fGrad2" x1="90" y1="18" x2="90" y2="362" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#58A890" />
+                <stop offset="46%" stop-color="#1B5A43" />
+                <stop offset="100%" stop-color="#103B2C" stop-opacity="0.15" />
+              </linearGradient>
+              <linearGradient id="fGradCenter" x1="90" y1="14" x2="90" y2="368" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#76BFA8" />
+                <stop offset="35%" stop-color="#27735A" />
+                <stop offset="72%" stop-color="#174C38" />
+                <stop offset="100%" stop-color="#103B2C" stop-opacity="0.15" />
+              </linearGradient>
+              <linearGradient id="fGradInner" x1="90" y1="38" x2="90" y2="322" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#DCE8DC" stop-opacity="0.85" />
+                <stop offset="55%" stop-color="#B9A477" stop-opacity="0.35" />
+                <stop offset="100%" stop-color="#174C38" stop-opacity="0" />
+              </linearGradient>
+            </defs>
+            <path d="M90 414 C90 310 90 175 90 30" stroke="#E5DAC0" stroke-width="2.6" stroke-linecap="round"/>
+            <path d="M90 368 C50 318 24 246 31 164 C38 96 64 46 90 14 C116 46 142 96 149 164 C156 246 130 318 90 368 Z" fill="url(#fGradCenter)" opacity="0.98"/>
+            <path d="M90 330 C58 278 40 216 44 154 C48 104 68 62 90 32 C112 62 132 104 136 154 C140 216 122 278 90 330 Z" fill="url(#fGradInner)" opacity="0.58"/>
+            <g stroke="#DCE8DC" stroke-opacity="0.38" stroke-width="1" stroke-linecap="round">
+              <path d="M90 190 C68 180 50 164 38 144"/><path d="M90 190 C112 180 130 164 142 144"/>
+              <path d="M90 215 C66 204 48 188 35 168"/><path d="M90 215 C114 204 132 188 145 168"/>
+              <path d="M90 242 C66 232 49 216 38 196"/><path d="M90 242 C114 232 131 216 142 196"/>
+              <path d="M90 270 C68 258 54 242 46 226"/><path d="M90 270 C112 258 126 242 134 226"/>
+            </g>
+            <ellipse cx="90" cy="105" rx="38" ry="49" fill="#B9A477" opacity="0.96"/>
+            <ellipse cx="90" cy="107" rx="30" ry="39" fill="#174C38"/>
+            <ellipse cx="90" cy="110" rx="21" ry="27" fill="#3B9C86"/>
+            <ellipse cx="90" cy="113" rx="12" ry="15" fill="#0A241C"/>
+            <circle cx="85" cy="107" r="3.2" fill="#FFFFFF" opacity="0.92"/>
+          </svg>
+        </span>
+      </button>
+
+      <!-- Feather 4 (Mid Right) -->
+      <button type="button" class="feather-btn w-[135px] sm:w-[178px]" style="--base-angle: 17deg; --spread-angle: 34deg; --sway-dur: 6.1s; --sway-delay: -0.7s; transform: translateX(-50%) rotate(17deg);" aria-label="Buka website dengan bulu merak tengah kanan">
+        <span class="feather-inner">
+          <svg class="feather-svg h-auto w-full drop-shadow-2xl" viewBox="0 0 180 420" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M90 412 C91 310 91 175 90 36" stroke="#D8CBAF" stroke-width="2.4" stroke-linecap="round"/>
+            <path d="M90 362 C52 316 28 248 35 170 C41 102 65 50 90 18 C115 50 139 102 145 170 C152 248 128 316 90 362 Z" fill="url(#fGrad2)" opacity="0.95"/>
+            <path d="M90 322 C60 272 44 214 48 156 C52 108 70 66 90 38 C110 66 128 108 132 156 C136 214 120 272 90 322 Z" fill="url(#fGradInner)" opacity="0.5"/>
+            <ellipse cx="90" cy="108" rx="35" ry="46" fill="#C9B68B" opacity="0.92"/>
+            <ellipse cx="90" cy="110" rx="27" ry="36" fill="#1C5C45"/>
+            <ellipse cx="90" cy="113" rx="18" ry="24" fill="#328E78"/>
+            <ellipse cx="90" cy="116" rx="10.5" ry="13.5" fill="#0B261E"/>
+            <circle cx="86" cy="111" r="2.8" fill="#FFFFFF" opacity="0.88"/>
+          </svg>
+        </span>
+      </button>
+
+      <!-- Feather 5 (Far Right) -->
+      <button type="button" class="feather-btn w-[125px] sm:w-[165px]" style="--base-angle: 34deg; --spread-angle: 52deg; --sway-dur: 6.7s; --sway-delay: -1.6s; transform: translateX(-50%) rotate(34deg);" aria-label="Buka website dengan bulu merak kanan">
+        <span class="feather-inner">
+          <svg class="feather-svg h-auto w-full drop-shadow-2xl" viewBox="0 0 180 420" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M90 412 C92 310 92 180 90 42" stroke="#B9A477" stroke-width="2.2" stroke-linecap="round"/>
+            <path d="M90 360 C55 315 32 250 38 175 C43 108 66 56 90 22 C114 56 137 108 142 175 C148 250 125 315 90 360 Z" fill="url(#fGrad1)" opacity="0.92"/>
+            <path d="M90 315 C64 268 48 214 52 158 C56 112 72 72 90 42 C108 72 124 112 128 158 C132 214 116 268 90 315 Z" fill="url(#fGradInner)" opacity="0.55"/>
+            <ellipse cx="90" cy="112" rx="33" ry="44" fill="#B9A477" opacity="0.88"/>
+            <ellipse cx="90" cy="114" rx="25" ry="34" fill="#174C38"/>
+            <ellipse cx="90" cy="117" rx="17" ry="23" fill="#2A7A68"/>
+            <ellipse cx="90" cy="120" rx="10" ry="13" fill="#0D2B22"/>
+            <circle cx="86" cy="115" r="2.6" fill="#F8F8F0" opacity="0.85"/>
+          </svg>
+        </span>
+      </button>
+    </div>
+
+    <p id="opening-hint" class="relative z-30 pb-2 text-center text-[11px] sm:text-xs uppercase tracking-[0.26em] text-sageBrand/70 transition-opacity duration-500">
+      Sentuh salah satu bulu merak untuk membuka
+    </p>
+  </div>
+
+  <!-- Cling Shimmer Flash Overlay -->
+  <div id="cling-flash" aria-hidden="true"></div>
+
+  <!-- =========================================================
+       STICKY NAVIGATION
+       ========================================================= -->
+  <header class="sticky top-0 z-40 border-b border-sageBrand/80 bg-softWhite/85 backdrop-blur-md">
+    <div class="mx-auto flex max-w-7xl items-center justify-between px-5 py-4 sm:px-8 lg:px-10">
+      <a href="#beranda" class="font-serif text-2xl sm:text-[28px] font-medium tracking-[0.06em] text-emeraldBrand hover:opacity-80 transition-opacity">
+        Kunjung Wangi
+      </a>
+
+      <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-emeraldBrand/80">
+        <a href="#tentang" class="hover:text-emeraldBrand transition-colors">Tentang</a>
+        <a href="#koleksi" class="hover:text-emeraldBrand transition-colors">Koleksi</a>
+        <a href="#cara-pesan" class="hover:text-emeraldBrand transition-colors">Cara Pesan</a>
+        <a href="#pemesanan" class="rounded-full bg-emeraldBrand px-5 py-2.5 text-softWhite shadow-sm hover:bg-forestDeep transition-colors">
+          Pesan Sekarang
+        </a>
+      </nav>
+
+      <button id="mobile-menu-btn" type="button" class="inline-flex md:hidden items-center justify-center rounded-full border border-sageBrand bg-softWhite p-2.5 text-emeraldBrand hover:bg-sageSoft transition-colors" aria-label="Buka menu navigasi">
+        <svg id="menu-icon-open" class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M4 12h16M4 17h16" />
+        </svg>
+        <svg id="menu-icon-close" class="hidden h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+    </div>
+
+    <div id="mobile-menu" class="hidden md:hidden border-t border-sageBrand/70 bg-softWhite/95 backdrop-blur-md">
+      <div class="flex flex-col space-y-1 px-5 py-4 text-sm font-medium text-emeraldBrand">
+        <a href="#tentang" class="mobile-nav-link rounded-xl px-4 py-3 hover:bg-sageSoft transition-colors">Tentang</a>
+        <a href="#koleksi" class="mobile-nav-link rounded-xl px-4 py-3 hover:bg-sageSoft transition-colors">Koleksi</a>
+        <a href="#cara-pesan" class="mobile-nav-link rounded-xl px-4 py-3 hover:bg-sageSoft transition-colors">Cara Pesan</a>
+        <a href="#pemesanan" class="mobile-nav-link mt-2 rounded-full bg-emeraldBrand px-5 py-3 text-center text-softWhite hover:bg-forestDeep transition-colors">
+          Pesan Sekarang
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO SECTION -->
+    <section id="beranda" class="hero-bg relative overflow-hidden">
+      <div class="mx-auto grid max-w-7xl grid-cols-1 items-center gap-12 px-5 pt-14 pb-20 sm:px-8 sm:pt-20 sm:pb-24 lg:grid-cols-12 lg:gap-10 lg:px-10 lg:py-24">
+        <div class="reveal is-visible lg:col-span-6 text-center lg:text-left">
+          <span class="inline-flex items-center gap-2 rounded-full border border-mutedGold/40 bg-softWhite/90 px-4 py-1.5 text-[11px] font-medium uppercase tracking-[0.2em] text-emeraldBrand/80 shadow-sm">
+            <span class="h-1.5 w-1.5 rounded-full bg-mutedGold"></span>
+            A little fragrance, a beautiful memory
+          </span>
+
+          <h1 class="mt-6 font-serif text-4xl leading-[1.14] font-medium text-emeraldBrand sm:text-5xl lg:text-[58px]">
+            Hadiah Kecil, Kenangan yang Selalu Wangi.
+          </h1>
+
+          <p class="mt-5 mx-auto lg:mx-0 max-w-xl text-sm sm:text-base leading-relaxed text-emeraldBrand/75 font-light">
+            Hadirkan sentuhan istimewa di hari bahagiamu bersama souvenir parfum Kunjung Wangi. Beragam pilihan botol, kemasan, dan paket cantik untuk melengkapi momen pernikahanmu.
+          </p>
+
+          <div class="mt-9 flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3.5">
+            <a href="#koleksi" class="w-full sm:w-auto rounded-full bg-emeraldBrand px-8 py-3.5 text-center text-sm font-medium text-softWhite shadow-md shadow-emeraldBrand/15 hover:bg-forestDeep transition-all">
+              Lihat Koleksi
+            </a>
+            <a href="#pemesanan" class="w-full sm:w-auto rounded-full border border-emeraldBrand/25 bg-softWhite px-8 py-3.5 text-center text-sm font-medium text-emeraldBrand hover:border-mutedGold hover:bg-ivoryBrand transition-all">
+              Pesan Sekarang
+            </a>
+          </div>
+        </div>
+
+        <div class="reveal is-visible lg:col-span-6 flex justify-center">
+          <div class="relative w-full max-w-md sm:max-w-lg rounded-[32px] border border-sageBrand bg-softWhite/90 p-5 sm:p-7 shadow-[0_24px_60px_-24px_rgba(23,76,56,0.14)]">
+            <div class="relative overflow-hidden rounded-[24px] bg-gradient-to-br from-ivoryBrand via-softWhite to-sageSoft aspect-[4/4.3] flex items-center justify-center">
+              <svg id="hero-visual-svg" class="h-full w-full p-6" viewBox="0 0 420 450" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                  <linearGradient id="glassBody" x1="150" y1="130" x2="270" y2="365" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.95"/>
+                    <stop offset="50%" stop-color="#ECF3EC" stop-opacity="0.72"/>
+                    <stop offset="100%" stop-color="#DCE8DC" stop-opacity="0.88"/>
+                  </linearGradient>
+                  <linearGradient id="perfumeLiquid" x1="210" y1="205" x2="210" y2="355" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stop-color="#E6DEC8" stop-opacity="0.75"/>
+                    <stop offset="100%" stop-color="#C9D8C9" stop-opacity="0.65"/>
+                  </linearGradient>
+                  <linearGradient id="goldCap" x1="184" y1="88" x2="236" y2="146" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stop-color="#D8CBAF"/>
+                    <stop offset="55%" stop-color="#B9A477"/>
+                    <stop offset="100%" stop-color="#9A855B"/>
+                  </linearGradient>
+                </defs>
+                <circle cx="210" cy="215" r="145" fill="#FFFFFF" opacity="0.75"/>
+                <circle cx="210" cy="215" r="118" stroke="#B9A477" stroke-opacity="0.28" stroke-dasharray="4 6"/>
+                <g opacity="0.45" fill="#174C38">
+                  <ellipse cx="102" cy="185" rx="22" ry="12" transform="rotate(-32 102 185)"/>
+                  <ellipse cx="86" cy="230" rx="20" ry="11" transform="rotate(-14 86 230)"/>
+                  <ellipse cx="322" cy="172" rx="22" ry="12" transform="rotate(28 322 172)"/>
+                  <ellipse cx="338" cy="222" rx="19" ry="10" transform="rotate(14 338 222)"/>
+                </g>
+                <ellipse cx="210" cy="378" rx="92" ry="16" fill="#174C38" opacity="0.08"/>
+                <rect x="115" y="366" width="190" height="14" rx="7" fill="#FFFFFF" stroke="#DCE8DC"/>
+                <g transform="rotate(-7 155 245)">
+                  <rect x="78" y="138" width="128" height="222" rx="12" fill="#FFFFFF" stroke="#DCE8DC" stroke-width="1.5"/>
+                  <rect x="86" y="146" width="112" height="206" rx="8" stroke="#B9A477" stroke-opacity="0.4" stroke-width="1"/>
+                  <text x="142" y="182" text-anchor="middle" font-family="Cormorant Garamond, serif" font-size="11" fill="#174C38" letter-spacing="1.4">KUNJUNG</text>
+                  <text x="142" y="196" text-anchor="middle" font-family="Cormorant Garamond, serif" font-size="11" fill="#174C38" letter-spacing="1.4">WANGI</text>
+                </g>
+                <rect x="174" y="88" width="72" height="54" rx="10" fill="url(#goldCap)"/>
+                <rect x="192" y="142" width="36" height="20" rx="3" fill="#B9A477" opacity="0.85"/>
+                <rect x="150" y="162" width="120" height="204" rx="22" fill="url(#glassBody)" stroke="#174C38" stroke-opacity="0.16" stroke-width="1.5"/>
+                <rect x="160" y="210" width="100" height="144" rx="15" fill="url(#perfumeLiquid)"/>
+                <rect x="163" y="176" width="10" height="172" rx="5" fill="#FFFFFF" opacity="0.65"/>
+                <rect x="168" y="228" width="84" height="94" rx="6" fill="#FFFFFF" fill-opacity="0.94" stroke="#B9A477" stroke-opacity="0.45"/>
+                <text x="210" y="264" text-anchor="middle" font-family="Cormorant Garamond, serif" font-size="14" font-weight="600" fill="#174C38" letter-spacing="0.8">Kunjung</text>
+                <text x="210" y="281" text-anchor="middle" font-family="Cormorant Garamond, serif" font-size="14" font-weight="600" fill="#174C38" letter-spacing="0.8">Wangi</text>
+                <line x1="194" y1="292" x2="226" y2="292" stroke="#B9A477" stroke-width="1"/>
+                <text x="210" y="307" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="7.2" fill="#174C38" opacity="0.7" letter-spacing="1.4">EAU DE PARFUM</text>
+              </svg>
+
+              <div class="absolute bottom-4 left-4 right-4 flex items-center justify-between rounded-2xl border border-sageBrand/80 bg-softWhite/92 px-4 py-2.5 backdrop-blur-sm">
+                <div>
+                  <p class="font-serif text-base font-medium text-emeraldBrand">Koleksi Eksklusif</p>
+                  <p class="text-[11px] text-emeraldBrand/65">Botol & Custom Card Siap Bagikan</p>
+                </div>
+                <span class="rounded-full bg-sageSoft px-3 py-1 text-[11px] font-medium text-emeraldBrand">
+                  Wedding Edition
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TENTANG KUNJUNG WANGI -->
+    <section id="tentang" class="bg-softWhite py-20 sm:py-24">
+      <div class="mx-auto max-w-6xl px-5 sm:px-8 lg:px-10">
+        <div class="reveal mx-auto max-w-3xl text-center">
+          <p class="text-xs font-medium uppercase tracking-[0.22em] text-mutedGold">Tentang Kami</p>
+          <h2 class="mt-3 font-serif text-3xl sm:text-4xl lg:text-[42px] font-medium leading-tight text-emeraldBrand">
+            Setiap Momen Punya Cerita, Setiap Cerita Punya Aroma.
+          </h2>
+          <div class="mx-auto my-6 h-px w-16 bg-mutedGold/60"></div>
+          <p class="text-sm sm:text-base leading-relaxed text-emeraldBrand/75 font-light">
+            Kunjung Wangi hadir untuk memberikan pilihan souvenir parfum yang berkesan, elegan, dan dapat disesuaikan dengan momen spesialmu. Kami menyediakan beragam model botol dan pilihan paket untuk membantu menciptakan kenangan indah bagi setiap tamu undangan.
+          </p>
+        </div>
+
+        <div class="reveal mt-14 grid grid-cols-1 gap-6 sm:grid-cols-3">
+          <div class="rounded-3xl border border-sageBrand bg-ivoryBrand/65 p-7 text-center transition-colors hover:bg-ivoryBrand">
+            <h3 class="font-serif text-xl font-medium text-emeraldBrand">Custom Desain & Card</h3>
+            <p class="mt-2 text-sm text-emeraldBrand/70 font-light">
+              15 pilihan model card elegan yang dapat disesuaikan dengan nama dan tanggal acaramu.
+            </p>
+          </div>
+          <div class="rounded-3xl border border-sageBrand bg-ivoryBrand/65 p-7 text-center transition-colors hover:bg-ivoryBrand">
+            <h3 class="font-serif text-xl font-medium text-emeraldBrand">Beragam Pilihan Botol</h3>
+            <p class="mt-2 text-sm text-emeraldBrand/70 font-light">
+              Dari vial tester mungil, spray mini, roll on, travel size, hingga exclusive package.
+            </p>
+          </div>
+          <div class="rounded-3xl border border-sageBrand bg-ivoryBrand/65 p-7 text-center transition-colors hover:bg-ivoryBrand">
+            <h3 class="font-serif text-xl font-medium text-emeraldBrand">Kemasan Siap Bagikan</h3>
+            <p class="mt-2 text-sm text-emeraldBrand/70 font-light">
+              Setiap pesanan dirangkai rapi dan higienis, siap mempercantik meja souvenir acaramu.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- KATEGORI PRODUK -->
+    <section id="koleksi" class="bg-ivoryBrand py-20 sm:py-24">
+      <div class="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
+        <div class="reveal text-center">
+          <p class="text-xs font-medium uppercase tracking-[0.22em] text-mutedGold">Katalog Kunjung Wangi</p>
+          <h2 class="mt-3 font-serif text-3xl sm:text-4xl lg:text-[42px] font-medium text-emeraldBrand">
+            Pilihan Souvenir Parfum & Card
+          </h2>
+          <p class="mt-3 mx-auto max-w-2xl text-sm sm:text-base text-emeraldBrand/70 font-light">
+            Pilih kategori botol atau desain card favoritmu. Klik produk untuk mengatur jumlah pesanan dan catatan khusus.
+          </p>
+        </div>
+
+        <div class="reveal mt-10 flex justify-center">
+          <div class="inline-flex rounded-full border border-sageBrand bg-softWhite p-1.5 shadow-sm">
+            <button type="button" id="tab-botol" class="rounded-full px-6 py-2.5 text-sm font-medium transition-all bg-emeraldBrand text-softWhite shadow-sm">
+              A. Kategori Botol
+            </button>
+            <button type="button" id="tab-card" class="rounded-full px-6 py-2.5 text-sm font-medium transition-all text-emeraldBrand/75 hover:text-emeraldBrand">
+              B. Kategori Card (15)
+            </button>
+          </div>
+        </div>
+
+        <div id="bottle-filters" class="reveal mt-6 flex flex-wrap items-center justify-center gap-2"></div>
+        <div id="product-grid" class="mt-10 grid grid-cols-2 gap-3.5 sm:gap-6 md:grid-cols-3 lg:grid-cols-4"></div>
+      </div>
+    </section>
+
+    <!-- CARA PEMESANAN -->
+    <section id="cara-pesan" class="bg-softWhite py-20 sm:py-24">
+      <div class="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
+        <div class="reveal text-center">
+          <p class="text-xs font-medium uppercase tracking-[0.22em] text-mutedGold">Langkah Sederhana</p>
+          <h2 class="mt-3 font-serif text-3xl sm:text-4xl lg:text-[42px] font-medium text-emeraldBrand">
+            Cara Pemesanan
+          </h2>
+        </div>
+
+        <div class="reveal mt-14 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
+          <div class="rounded-3xl border border-sageBrand bg-ivoryBrand/55 p-7">
+            <span class="font-serif text-4xl font-light text-mutedGold/90">01</span>
+            <h3 class="mt-4 font-serif text-2xl font-medium text-emeraldBrand">Pilih Model</h3>
+            <p class="mt-2 text-sm leading-relaxed text-emeraldBrand/70 font-light">Pilih botol dan desain card sesuai keinginan.</p>
+          </div>
+          <div class="rounded-3xl border border-sageBrand bg-ivoryBrand/55 p-7">
+            <span class="font-serif text-4xl font-light text-mutedGold/90">02</span>
+            <h3 class="mt-4 font-serif text-2xl font-medium text-emeraldBrand">Tentukan Jumlah</h3>
+            <p class="mt-2 text-sm leading-relaxed text-emeraldBrand/70 font-light">Masukkan jumlah souvenir yang dibutuhkan.</p>
+          </div>
+          <div class="rounded-3xl border border-sageBrand bg-ivoryBrand/55 p-7">
+            <span class="font-serif text-4xl font-light text-mutedGold/90">03</span>
+            <h3 class="mt-4 font-serif text-2xl font-medium text-emeraldBrand">Konsultasi</h3>
+            <p class="mt-2 text-sm leading-relaxed text-emeraldBrand/70 font-light">Diskusikan kebutuhan desain, acara, dan detail pesanan.</p>
+          </div>
+          <div class="rounded-3xl border border-sageBrand bg-ivoryBrand/55 p-7">
+            <span class="font-serif text-4xl font-light text-mutedGold/90">04</span>
+            <h3 class="mt-4 font-serif text-2xl font-medium text-emeraldBrand">Konfirmasi Pesanan</h3>
+            <p class="mt-2 text-sm leading-relaxed text-emeraldBrand/70 font-light">Lakukan konfirmasi melalui WhatsApp.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PEMESANAN WHATSAPP -->
+    <section id="pemesanan" class="bg-ivoryBrand py-20 sm:py-24">
+      <div class="mx-auto max-w-4xl px-5 sm:px-8">
+        <div class="reveal text-center">
+          <p class="text-xs font-medium uppercase tracking-[0.22em] text-mutedGold">Formulir Pemesanan</p>
+          <h2 class="mt-3 font-serif text-3xl sm:text-4xl lg:text-[42px] font-medium text-emeraldBrand">
+            Pesan Souvenir Kunjung Wangi
+          </h2>
+          <p class="mt-3 text-sm sm:text-base text-emeraldBrand/70 font-light">
+            Lengkapi detail di bawah ini untuk meneruskan ringkasan pesanan langsung ke WhatsApp kami.
+          </p>
+        </div>
+
+        <form id="order-form" class="reveal mt-10 rounded-[32px] border border-sageBrand bg-softWhite p-6 sm:p-10 shadow-[0_20px_50px_-24px_rgba(23,76,56,0.12)]">
+          <div class="mb-7 flex flex-col items-center">
+            <span class="block text-xs font-medium uppercase tracking-[0.14em] text-emeraldBrand/80 mb-3">Tujuan Anda *</span>
+            <div class="inline-flex rounded-full border border-sageBrand bg-ivoryBrand/70 p-1 shadow-sm" role="radiogroup" aria-label="Pilih tujuan formulir">
+              <button type="button" id="purpose-pesan" data-purpose="PESAN" class="purpose-btn rounded-full px-7 py-2.5 text-xs sm:text-sm font-medium tracking-wider transition-all bg-emeraldBrand text-softWhite shadow-sm">
+                PESAN
+              </button>
+              <button type="button" id="purpose-konsultasi" data-purpose="KONSULTASI" class="purpose-btn rounded-full px-7 py-2.5 text-xs sm:text-sm font-medium tracking-wider transition-all text-emeraldBrand/75 hover:text-emeraldBrand">
+                KONSULTASI
+              </button>
+            </div>
+            <input type="hidden" id="order-purpose" value="PESAN" />
+          </div>
+
+          <div class="grid grid-cols-1 gap-5 sm:grid-cols-2">
+            <div>
+              <label for="order-name" class="block text-xs font-medium uppercase tracking-[0.14em] text-emeraldBrand/80 mb-2">Nama Pemesan *</label>
+              <input id="order-name" type="text" required placeholder="Contoh: Nadia & Raka"
+                class="w-full rounded-2xl border border-sageBrand bg-ivoryBrand/40 px-4 py-3 text-sm text-emeraldBrand placeholder:text-emeraldBrand/40 focus:border-emeraldBrand focus:bg-softWhite focus:outline-none transition-colors" />
+            </div>
+
+            <div>
+              <label for="order-phone" class="block text-xs font-medium uppercase tracking-[0.14em] text-emeraldBrand/80 mb-2">Nomor WhatsApp *</label>
+              <input id="order-phone" type="tel" required placeholder="Contoh: 081234567890"
+                class="w-full rounded-2xl border border-sageBrand bg-ivoryBrand/40 px-4 py-3 text-sm text-emeraldBrand placeholder:text-emeraldBrand/40 focus:border-emeraldBrand focus:bg-softWhite focus:outline-none transition-colors" />
+            </div>
+
+            <div id="field-address-wrap" class="hidden sm:col-span-2">
+              <label for="order-address" class="block text-xs font-medium uppercase tracking-[0.14em] text-emeraldBrand/80 mb-2">Alamat *</label>
+              <input id="order-address" type="text" placeholder="Contoh: Jl. Melati No. 12, Kediri, Jawa Timur"
+                class="w-full rounded-2xl border border-sageBrand bg-ivoryBrand/40 px-4 py-3 text-sm text-emeraldBrand placeholder:text-emeraldBrand/40 focus:border-emeraldBrand focus:bg-softWhite focus:outline-none transition-colors" />
+            </div>
+
+            <div id="field-event-wrap">
+              <label for="order-event" class="block text-xs font-medium uppercase tracking-[0.14em] text-emeraldBrand/80 mb-2">Jenis Acara *</label>
+              <select id="order-event" required
+                class="w-full rounded-2xl border border-sageBrand bg-ivoryBrand/40 px-4 py-3 text-sm text-emeraldBrand focus:border-emeraldBrand focus:bg-softWhite focus:outline-none transition-colors">
+                <option value="Pernikahan">Pernikahan</option>
+                <option value="Engagement / Lamaran">Engagement / Lamaran</option>
+                <option value="Ulang Tahun">Ulang Tahun</option>
+                <option value="Acara Kantor">Acara Kantor</option>
+                <option value="Lainnya">Lainnya</option>
+              </select>
+            </div>
+
+            <div>
+              <label for="order-date" class="block text-xs font-medium uppercase tracking-[0.14em] text-emeraldBrand/80 mb-2">Tanggal Acara *</label>
+              <input id="order-date" type="date" required
+                class="w-full rounded-2xl border border-sageBrand bg-ivoryBrand/40 px-4 py-3 text-sm text-emeraldBrand focus:border-emeraldBrand focus:bg-softWhite focus:outline-none transition-colors" />
+            </div>
+
+            <div id="field-category-wrap">
+              <label for="order-category" class="block text-xs font-medium uppercase tracking-[0.14em] text-emeraldBrand/80 mb-2">Pilihan Kategori *</label>
+              <select id="order-category" required
+                class="w-full rounded-2xl border border-sageBrand bg-ivoryBrand/40 px-4 py-3 text-sm text-emeraldBrand focus:border-emeraldBrand focus:bg-softWhite focus:outline-none transition-colors">
+                <option value="Kategori Botol">Kategori Botol</option>
+                <option value="Kategori Card">Kategori Card</option>
+              </select>
+            </div>
+
+            <div id="field-model-wrap">
+              <label for="order-model" class="block text-xs font-medium uppercase tracking-[0.14em] text-emeraldBrand/80 mb-2">Model / Paket *</label>
+              <select id="order-model" required
+                class="w-full rounded-2xl border border-sageBrand bg-ivoryBrand/40 px-4 py-3 text-sm text-emeraldBrand focus:border-emeraldBrand focus:bg-softWhite focus:outline-none transition-colors"></select>
+            </div>
+
+            <div id="field-qty-wrap" class="sm:col-span-2">
+              <label for="order-qty" class="block text-xs font-medium uppercase tracking-[0.14em] text-emeraldBrand/80 mb-2">Jumlah Souvenir (pcs) *</label>
+              <input id="order-qty" type="number" min="1" value="100" required
+                class="w-full rounded-2xl border border-sageBrand bg-ivoryBrand/40 px-4 py-3 text-sm text-emeraldBrand focus:border-emeraldBrand focus:bg-softWhite focus:outline-none transition-colors" />
+            </div>
+
+            <div class="sm:col-span-2">
+              <label for="order-notes" class="block text-xs font-medium uppercase tracking-[0.14em] text-emeraldBrand/80 mb-2">Catatan Tambahan</label>
+              <textarea id="order-notes" rows="3" placeholder="Tuliskan pilihan model card, aroma, nama pengantin, atau permintaan khusus lainnya..."
+                class="w-full rounded-2xl border border-sageBrand bg-ivoryBrand/40 px-4 py-3 text-sm text-emeraldBrand placeholder:text-emeraldBrand/40 focus:border-emeraldBrand focus:bg-softWhite focus:outline-none transition-colors"></textarea>
+            </div>
+          </div>
+
+          <div class="mt-8 flex flex-col items-center">
+            <button type="submit" id="order-submit-btn" class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 rounded-full bg-emeraldBrand px-9 py-4 text-sm font-medium text-softWhite shadow-md shadow-emeraldBrand/15 hover:bg-forestDeep transition-all">
+              <span id="order-submit-text">Kirim Pesanan via WhatsApp</span>
+            </button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- CALL TO ACTION -->
+    <section class="bg-sageBrand py-20 sm:py-24">
+      <div class="reveal mx-auto max-w-4xl px-5 text-center sm:px-8">
+        <h2 class="font-serif text-3xl sm:text-4xl lg:text-[46px] font-medium leading-tight text-emeraldBrand">
+          Lengkapi Hari Bahagiamu dengan Sentuhan Aroma yang Berkesan.
+        </h2>
+        <p class="mt-4 mx-auto max-w-xl text-sm sm:text-base text-emeraldBrand/80 font-light">
+          Temukan pilihan souvenir parfum terbaik untuk momen spesialmu bersama Kunjung Wangi.
+        </p>
+        <a href="#pemesanan" class="mt-8 inline-flex items-center justify-center rounded-full bg-emeraldBrand px-9 py-4 text-sm font-medium text-softWhite shadow-md shadow-emeraldBrand/15 hover:bg-forestDeep transition-all">
+          Mulai Pesan Souvenir
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="border-t border-sageBrand bg-softWhite py-14">
+    <div class="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
+      <div class="grid grid-cols-1 gap-10 md:grid-cols-3">
+        <div>
+          <p class="font-serif text-3xl font-medium tracking-[0.06em] text-emeraldBrand">Kunjung Wangi</p>
+          <p class="mt-3 max-w-xs text-sm leading-relaxed text-emeraldBrand/70 font-light">
+            Souvenir parfum elegan untuk pernikahan, engagement, lamaran, dan berbagai momen istimewa.
+          </p>
+        </div>
+        <div>
+          <p class="text-xs font-semibold uppercase tracking-[0.18em] text-mutedGold">Navigasi</p>
+          <ul class="mt-4 space-y-2.5 text-sm text-emeraldBrand/75">
+            <li><a href="#koleksi" onclick="switchCategory('botol')" class="hover:text-emeraldBrand transition-colors">Kategori Botol</a></li>
+            <li><a href="#koleksi" onclick="switchCategory('card')" class="hover:text-emeraldBrand transition-colors">Kategori Card</a></li>
+            <li><a href="#cara-pesan" class="hover:text-emeraldBrand transition-colors">Cara Pesan</a></li>
+            <li><a href="#pemesanan" class="hover:text-emeraldBrand transition-colors">Pemesanan</a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="text-xs font-semibold uppercase tracking-[0.18em] text-mutedGold">Kontak</p>
+          <ul class="mt-4 space-y-2.5 text-sm text-emeraldBrand/75">
+            <li><a href="https://wa.me/6285736979038" target="_blank" rel="noopener noreferrer" class="hover:text-emeraldBrand transition-colors">WhatsApp: 0857-3697-9038</a></li>
+            <li><a href="https://instagram.com/kunjungwangi" target="_blank" rel="noopener noreferrer" class="hover:text-emeraldBrand transition-colors">Instagram: @kunjungwangi</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="mt-12 border-t border-sageBrand pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-emeraldBrand/60">
+        <p>© 2026 Kunjung Wangi. All rights reserved.</p>
+        <p class="font-serif italic text-sm text-emeraldBrand/75">A little fragrance, a beautiful memory.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- MODAL DETAIL PRODUK -->
+  <div id="product-modal" class="modal-backdrop fixed inset-0 z-50 hidden items-center justify-center bg-forestDeep/45 p-4 backdrop-blur-sm opacity-0" aria-modal="true" role="dialog">
+    <div id="product-modal-panel" class="modal-panel relative max-h-[90vh] w-full max-w-2xl overflow-y-auto rounded-[28px] border border-sageBrand bg-softWhite p-5 sm:p-8 shadow-2xl scale-95 opacity-0">
+      <button type="button" id="close-product-modal" class="absolute right-4 top-4 rounded-full border border-sageBrand bg-ivoryBrand p-2 text-emeraldBrand hover:bg-sageSoft transition-colors" aria-label="Tutup detail produk">✕</button>
+      <div class="grid grid-cols-1 gap-6 sm:grid-cols-2 sm:items-start">
+        <div id="modal-visual" class="overflow-hidden rounded-2xl border border-sageBrand bg-gradient-to-br from-ivoryBrand via-softWhite to-sageSoft aspect-square flex items-center justify-center p-4"></div>
+        <div>
+          <span id="modal-badge" class="inline-block rounded-full bg-sageSoft px-3 py-1 text-[11px] font-medium text-emeraldBrand">Kategori</span>
+          <h3 id="modal-title" class="mt-3 font-serif text-2xl sm:text-3xl font-medium text-emeraldBrand leading-tight">Nama Produk</h3>
+          <p id="modal-size" class="mt-1 text-sm text-emeraldBrand/65"></p>
+          <p id="modal-price" class="mt-2 font-serif text-xl font-semibold text-emeraldBrand"></p>
+          <div class="mt-5 space-y-4">
+            <div>
+              <label for="modal-qty" class="block text-xs font-medium uppercase tracking-[0.12em] text-emeraldBrand/75 mb-1.5">Jumlah Pesanan (pcs)</label>
+              <input id="modal-qty" type="number" min="1" value="50" class="w-full rounded-xl border border-sageBrand bg-ivoryBrand/40 px-3.5 py-2.5 text-sm text-emeraldBrand" />
+              <p id="modal-subtotal" class="mt-1.5 text-xs font-medium text-mutedGold"></p>
+            </div>
+            <div id="modal-card-select-wrap">
+              <label for="modal-card-choice" class="block text-xs font-medium uppercase tracking-[0.12em] text-emeraldBrand/75 mb-1.5">Pilih Custom Model Card</label>
+              <select id="modal-card-choice" class="w-full rounded-xl border border-sageBrand bg-ivoryBrand/40 px-3.5 py-2.5 text-sm text-emeraldBrand">
+                <option value="Belum memilih / Konsultasi dulu">Belum memilih / Konsultasi dulu</option>
+              </select>
+            </div>
+            <div>
+              <label for="modal-note" class="block text-xs font-medium uppercase tracking-[0.12em] text-emeraldBrand/75 mb-1.5">Catatan Khusus</label>
+              <textarea id="modal-note" rows="2" class="w-full rounded-xl border border-sageBrand bg-ivoryBrand/40 px-3.5 py-2.5 text-sm text-emeraldBrand"></textarea>
+            </div>
+            <button type="button" id="modal-order-btn" class="w-full rounded-full bg-emeraldBrand px-6 py-3.5 text-sm font-medium text-softWhite hover:bg-forestDeep transition-colors">
+              Pesan Produk Ini
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL PREVIEW WA -->
+  <div id="wa-modal" class="modal-backdrop fixed inset-0 z-50 hidden items-center justify-center bg-forestDeep/45 p-4 backdrop-blur-sm opacity-0" aria-modal="true" role="dialog">
+    <div id="wa-modal-panel" class="modal-panel relative w-full max-w-lg rounded-[28px] border border-sageBrand bg-softWhite p-6 sm:p-8 shadow-2xl scale-95 opacity-0">
+      <h3 class="font-serif text-2xl font-medium text-emeraldBrand">Pesanan Siap Dikirim</h3>
+      <pre id="wa-message-preview" class="mt-4 max-h-60 overflow-y-auto whitespace-pre-wrap rounded-2xl border border-sageBrand bg-ivoryBrand p-4 text-xs text-emeraldBrand"></pre>
+      <div class="mt-5 flex gap-3">
+        <button type="button" id="copy-wa-btn" class="flex-1 rounded-full bg-emeraldBrand px-6 py-3 text-sm font-medium text-softWhite">Salin Pesan</button>
+        <button type="button" id="close-wa-btn-2" class="rounded-full border border-sageBrand bg-softWhite px-6 py-3 text-sm font-medium text-emeraldBrand">Tutup</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Konfigurasi WhatsApp & Google Spreadsheet
+    const BUSINESS_WHATSAPP_NUMBER = "6285736979038";
+    const GOOGLE_SHEET_SCRIPT_URL = "https://script.google.com/macros/s/AKfycby8xor0C6S1zDnOQEEiTT5fz8b7z6q48Svjpd4X5JeZ3I4xxld4_xBQQaT4QfA7ovpm/exec"; // Tempel URL Web App Google Apps Script di sini
+
+    const BOTTLE_SUBCATEGORIES = [
+      "Semua",
+      "Spray Mini / Vial Tester",
+      "Botol Spray",
+      "Botol Travel",
+      "Penisilin & Roll On",
+      "Exclusive Package",
+    ];
+
+    const BOTTLE_PRODUCTS = [
+      { id: "b-vial-1", category: "Kategori Botol", subCategory: "Spray Mini / Vial Tester", name: "Paket 1: Botol Spray Mini", size: "2–10 ml", price: 6500, image: "" },
+      { id: "b-vial-2", category: "Kategori Botol", subCategory: "Spray Mini / Vial Tester", name: "Paket 2: Botol Stick Kaca 10 ml", size: "10 ml", price: 8500, image: "" },
+      { id: "b-vial-3", category: "Kategori Botol", subCategory: "Spray Mini / Vial Tester", name: "Paket 3: Botol Vial Tester", size: "2–10 ml", price: 4500, image: "" },
+      { id: "b-vial-4", category: "Kategori Botol", subCategory: "Spray Mini / Vial Tester", name: "Paket 4: Botol Vial Tester", size: "2–10 ml", price: 5000, image: "" },
+      { id: "b-spray-1", category: "Kategori Botol", subCategory: "Botol Spray", name: "Botol Spray — Paket 1", size: "10–30 ml", price: 12000, image: "" },
+      { id: "b-spray-2", category: "Kategori Botol", subCategory: "Botol Spray", name: "Botol Spray — Paket 2", size: "10–30 ml", price: 14000, image: "" },
+      { id: "b-spray-3", category: "Kategori Botol", subCategory: "Botol Spray", name: "Botol Spray — Paket 3", size: "10–30 ml", price: 16500, image: "" },
+      { id: "b-spray-4", category: "Kategori Botol", subCategory: "Botol Spray", name: "Botol Spray — Paket 4", size: "10–30 ml", price: 18500, image: "" },
+      { id: "b-travel-1", category: "Kategori Botol", subCategory: "Botol Travel", name: "Botol Travel — Paket 1", size: "10 ml", price: 15000, image: "" },
+      { id: "b-roll-1", category: "Kategori Botol", subCategory: "Penisilin & Roll On", name: "Paket 1: Roll On 8 ml", size: "8 ml", price: 7500, image: "" },
+      { id: "b-roll-2", category: "Kategori Botol", subCategory: "Penisilin & Roll On", name: "Paket 2: Roll On 3 ml", size: "3 ml", price: 5500, image: "" },
+      { id: "b-roll-3", category: "Kategori Botol", subCategory: "Penisilin & Roll On", name: "Paket 3: Roll On 10 ml", size: "10 ml", price: 8500, image: "" },
+      { id: "b-exc-1", category: "Kategori Botol", subCategory: "Exclusive Package", name: "Exclusive Package — Paket 1", size: "Custom Package", price: 25000, image: "" },
+      { id: "b-exc-2", category: "Kategori Botol", subCategory: "Exclusive Package", name: "Exclusive Package — Paket 2", size: "Custom Package", price: 32000, image: "" },
+      { id: "b-exc-3", category: "Kategori Botol", subCategory: "Exclusive Package", name: "Exclusive Package — Paket 3", size: "Custom Package", price: 39000, image: "" },
+    ];
+
+    const CARD_PRODUCTS = Array.from({ length: 15 }, (_, idx) => ({
+      id: `card-${idx + 1}`,
+      category: "Kategori Card",
+      subCategory: "Desain Card",
+      name: `Model Card ${idx + 1}`,
+      size: "Custom Nama & Tanggal",
+      price: 2000,
+      image: "",
+    }));
+
+    function formatRupiah(amount) {
+      return new Intl.NumberFormat("id-ID", {
+        style: "currency",
+        currency: "IDR",
+        minimumFractionDigits: 0,
+      }).format(amount);
+    }
+
+    let activeCategory = "botol";
+    let activeSubCategory = "Semua";
+    let selectedModalProduct = null;
+
+    function createProductVisualHTML(product) {
+      if (product.image) {
+        return `<img src="${product.image}" alt="${product.name}" class="h-full w-full rounded-xl object-cover" />`;
+      }
+      if (product.category === "Kategori Card") {
+        const num = product.name.replace("Model Card ", "");
+        return `<div class="flex h-full w-full flex-col items-center justify-center rounded-xl border border-mutedGold/35 bg-softWhite p-3 text-center"><span class="text-[9px] uppercase tracking-[0.2em] text-mutedGold">Kunjung Wangi</span><span class="mt-2 font-serif text-xl font-medium text-emeraldBrand">Card ${num}</span></div>`;
+      }
+      return `<svg class="h-full w-full max-h-40" viewBox="0 0 180 180" fill="none"><rect x="76" y="34" width="28" height="24" rx="5" fill="#B9A477"/><rect x="64" y="67" width="52" height="78" rx="11" fill="#ECF3EC" stroke="#174C38" stroke-opacity="0.2"/><rect x="73" y="96" width="34" height="34" rx="4" fill="#FFFFFF"/></svg>`;
+    }
+
+    // Opening screen interaction
+    const openingScreen = document.getElementById("opening-screen");
+    const openingText = document.getElementById("opening-text");
+    const openingHint = document.getElementById("opening-hint");
+    const clingFlash = document.getElementById("cling-flash");
+
+    document.querySelectorAll(".feather-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        if (openingScreen.classList.contains("is-opening")) return;
+        openingScreen.classList.add("is-opening");
+        btn.classList.add("is-selected");
+        openingHint.style.opacity = "0";
+        openingText.style.opacity = "0";
+        setTimeout(() => clingFlash.classList.add("is-active"), 1050);
+        setTimeout(() => {
+          openingScreen.classList.add("is-leaving");
+          document.body.classList.remove("opening-active");
+        }, 1380);
+        setTimeout(() => clingFlash.classList.remove("is-active"), 2050);
+      });
+    });
+
+    // Mobile menu
+    const mobileMenuBtn = document.getElementById("mobile-menu-btn");
+    const mobileMenu = document.getElementById("mobile-menu");
+    mobileMenuBtn.addEventListener("click", () => mobileMenu.classList.toggle("hidden"));
+    document.querySelectorAll(".mobile-nav-link").forEach((l) => l.addEventListener("click", () => mobileMenu.classList.add("hidden")));
+
+    // Catalog
+    const tabBotol = document.getElementById("tab-botol");
+    const tabCard = document.getElementById("tab-card");
+    const bottleFiltersEl = document.getElementById("bottle-filters");
+    const productGridEl = document.getElementById("product-grid");
+
+    function renderBottleFilters() {
+      bottleFiltersEl.innerHTML = BOTTLE_SUBCATEGORIES.map((sub) => {
+        const active = sub === activeSubCategory;
+        return `<button type="button" data-sub="${sub}" class="sub-filter-btn rounded-full px-4 py-2 text-xs font-medium ${active ? "bg-sageBrand text-forestDeep" : "bg-softWhite text-emeraldBrand/70 border border-sageBrand"}">${sub}</button>`;
+      }).join("");
+      bottleFiltersEl.querySelectorAll(".sub-filter-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          activeSubCategory = btn.dataset.sub;
+          renderBottleFilters();
+          renderProducts();
+        });
+      });
+    }
+
+    function renderProducts() {
+      const list = activeCategory === "botol"
+        ? (activeSubCategory === "Semua" ? BOTTLE_PRODUCTS : BOTTLE_PRODUCTS.filter((i) => i.subCategory === activeSubCategory))
+        : CARD_PRODUCTS;
+      bottleFiltersEl.classList.toggle("hidden", activeCategory !== "botol");
+
+      productGridEl.innerHTML = list.map((p) => `
+        <article class="product-card flex flex-col overflow-hidden rounded-2xl sm:rounded-3xl border border-sageBrand bg-softWhite">
+          <div class="relative aspect-square bg-ivoryBrand p-4 flex items-center justify-center">${createProductVisualHTML(p)}</div>
+          <div class="flex flex-1 flex-col p-4">
+            <h3 class="font-serif text-lg font-medium text-emeraldBrand">${p.name}</h3>
+            <p class="mt-1 text-xs text-emeraldBrand/60">${p.size || ""}</p>
+            <p class="mt-1.5 text-sm font-semibold text-emeraldBrand">${formatRupiah(p.price)} <span class="font-normal text-xs text-emeraldBrand/60">/ pcs</span></p>
+            <button type="button" data-id="${p.id}" class="select-product-btn mt-4 w-full rounded-full border border-emeraldBrand/25 bg-ivoryBrand/70 py-2 text-xs font-medium text-emeraldBrand hover:bg-emeraldBrand hover:text-softWhite transition-colors">Pilih Produk</button>
+          </div>
+        </article>
+      `).join("");
+
+      productGridEl.querySelectorAll(".select-product-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const found = [...BOTTLE_PRODUCTS, ...CARD_PRODUCTS].find((x) => x.id === btn.dataset.id);
+          if (found) openProductModal(found);
+        });
+      });
+    }
+
+    function switchCategory(cat) {
+      activeCategory = cat;
+      tabBotol.className = cat === "botol" ? "rounded-full px-6 py-2.5 text-sm font-medium bg-emeraldBrand text-softWhite" : "rounded-full px-6 py-2.5 text-sm font-medium text-emeraldBrand/75";
+      tabCard.className = cat === "card" ? "rounded-full px-6 py-2.5 text-sm font-medium bg-emeraldBrand text-softWhite" : "rounded-full px-6 py-2.5 text-sm font-medium text-emeraldBrand/75";
+      renderProducts();
+    }
+    tabBotol.addEventListener("click", () => switchCategory("botol"));
+    tabCard.addEventListener("click", () => switchCategory("card"));
+
+    // Modal
+    const productModal = document.getElementById("product-modal");
+    const productModalPanel = document.getElementById("product-modal-panel");
+    const modalQty = document.getElementById("modal-qty");
+    const modalCardChoice = document.getElementById("modal-card-choice");
+    CARD_PRODUCTS.forEach((c) => {
+      const opt = document.createElement("option");
+      opt.value = c.name;
+      opt.textContent = `${c.name} (+${formatRupiah(c.price)}/pcs)`;
+      modalCardChoice.appendChild(opt);
+    });
+
+    function openProductModal(product) {
+      selectedModalProduct = product;
+      document.getElementById("modal-visual").innerHTML = createProductVisualHTML(product);
+      document.getElementById("modal-badge").textContent = `${product.category} • ${product.subCategory}`;
+      document.getElementById("modal-title").textContent = product.name;
+      document.getElementById("modal-size").textContent = product.size ? `Ukuran: ${product.size}` : "";
+      document.getElementById("modal-price").textContent = `${formatRupiah(product.price)} / pcs`;
+      modalQty.value = 50;
+      document.getElementById("modal-subtotal").textContent = `Estimasi Total: ${formatRupiah(product.price * 50)}`;
+      document.getElementById("modal-card-select-wrap").classList.toggle("hidden", product.category !== "Kategori Botol");
+      productModal.classList.remove("hidden");
+      productModal.classList.add("flex");
+      requestAnimationFrame(() => {
+        productModal.classList.remove("opacity-0");
+        productModalPanel.classList.remove("scale-95", "opacity-0");
+      });
+    }
+
+    function closeProductModal() {
+      productModal.classList.add("opacity-0");
+      productModalPanel.classList.add("scale-95", "opacity-0");
+      setTimeout(() => { productModal.classList.add("hidden"); productModal.classList.remove("flex"); }, 250);
+    }
+    document.getElementById("close-product-modal").addEventListener("click", closeProductModal);
+    modalQty.addEventListener("input", () => {
+      if (!selectedModalProduct) return;
+      const qty = Math.max(1, parseInt(modalQty.value, 10) || 1);
+      document.getElementById("modal-subtotal").textContent = `Estimasi Total: ${formatRupiah(selectedModalProduct.price * qty)}`;
+    });
+
+    // Form & WhatsApp + Google Sheet
+    const orderForm = document.getElementById("order-form");
+    const orderPurposeInput = document.getElementById("order-purpose");
+    const orderCategory = document.getElementById("order-category");
+    const orderModel = document.getElementById("order-model");
+    const orderQty = document.getElementById("order-qty");
+    const orderNotes = document.getElementById("order-notes");
+    const orderAddress = document.getElementById("order-address");
+    const orderEvent = document.getElementById("order-event");
+
+    function populateOrderModels(category, preselectName = null) {
+      const list = category === "Kategori Botol" ? BOTTLE_PRODUCTS : CARD_PRODUCTS;
+      orderModel.innerHTML = list.map((item) => `<option value="${item.name}">${item.name} — ${formatRupiah(item.price)}/pcs</option>`).join("");
+      if (preselectName) orderModel.value = preselectName;
+    }
+
+    function setOrderPurpose(purpose) {
+      orderPurposeInput.value = purpose;
+      const isKonsultasi = purpose === "KONSULTASI";
+      document.getElementById("purpose-pesan").className = !isKonsultasi ? "purpose-btn rounded-full px-7 py-2.5 text-xs sm:text-sm font-medium bg-emeraldBrand text-softWhite" : "purpose-btn rounded-full px-7 py-2.5 text-xs sm:text-sm font-medium text-emeraldBrand/75";
+      document.getElementById("purpose-konsultasi").className = isKonsultasi ? "purpose-btn rounded-full px-7 py-2.5 text-xs sm:text-sm font-medium bg-emeraldBrand text-softWhite" : "purpose-btn rounded-full px-7 py-2.5 text-xs sm:text-sm font-medium text-emeraldBrand/75";
+      document.getElementById("order-submit-text").textContent = isKonsultasi ? "Kirim Konsultasi via WhatsApp" : "Kirim Pesanan via WhatsApp";
+      document.getElementById("field-address-wrap").classList.toggle("hidden", !isKonsultasi);
+      orderAddress.required = isKonsultasi;
+      ["field-event-wrap", "field-category-wrap", "field-model-wrap", "field-qty-wrap"].forEach((id) => {
+        document.getElementById(id).classList.toggle("hidden", isKonsultasi);
+      });
+      orderEvent.required = !isKonsultasi;
+      orderCategory.required = !isKonsultasi;
+      orderModel.required = !isKonsultasi;
+      orderQty.required = !isKonsultasi;
+    }
+
+    document.getElementById("purpose-pesan").addEventListener("click", () => setOrderPurpose("PESAN"));
+    document.getElementById("purpose-konsultasi").addEventListener("click", () => setOrderPurpose("KONSULTASI"));
+    orderCategory.addEventListener("change", () => populateOrderModels(orderCategory.value));
+
+    document.getElementById("modal-order-btn").addEventListener("click", () => {
+      if (!selectedModalProduct) return;
+      setOrderPurpose("PESAN");
+      orderCategory.value = selectedModalProduct.category;
+      populateOrderModels(selectedModalProduct.category, selectedModalProduct.name);
+      orderQty.value = modalQty.value || 50;
+      orderNotes.value = document.getElementById("modal-note").value.trim();
+      closeProductModal();
+      document.getElementById("pemesanan").scrollIntoView({ behavior: "smooth" });
+    });
+
+    orderForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const purpose = orderPurposeInput.value;
+      const name = document.getElementById("order-name").value.trim();
+      const phone = document.getElementById("order-phone").value.trim();
+      const eventDate = document.getElementById("order-date").value;
+      const notes = orderNotes.value.trim() || "-";
+
+      const payload = {
+        timestamp: new Date().toLocaleString("id-ID"),
+        purpose, name, phone, eventDate, notes,
+        address: purpose === "KONSULTASI" ? orderAddress.value.trim() : "-",
+        eventType: purpose === "PESAN" ? orderEvent.value : "-",
+        category: purpose === "PESAN" ? orderCategory.value : "-",
+        model: purpose === "PESAN" ? orderModel.value : "-",
+        qty: purpose === "PESAN" ? orderQty.value : "-",
+      };
+
+      const message = purpose === "KONSULTASI"
+        ? `Halo *Kunjung Wangi*, saya ingin *KONSULTASI*:\n• Nama: ${name}\n• Alamat: ${payload.address}\n• Tanggal Acara: ${eventDate}\n• Nomor HP: ${phone}\n• Catatan: ${notes}`
+        : `Halo *Kunjung Wangi*, saya ingin *PESAN*:\n• Nama: ${name}\n• No WA: ${phone}\n• Acara: ${payload.eventType}\n• Tanggal: ${eventDate}\n• Kategori: ${payload.category}\n• Model: ${payload.model}\n• Jumlah: ${payload.qty} pcs\n• Catatan: ${notes}`;
+
+      if (GOOGLE_SHEET_SCRIPT_URL) {
+        try {
+          await fetch(GOOGLE_SHEET_SCRIPT_URL, {
+            method: "POST",
+            mode: "no-cors",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(payload),
+          });
+        } catch (err) {
+          console.error(err);
+        }
+      }
+
+      window.open(`https://wa.me/${BUSINESS_WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`, "_blank", "noopener,noreferrer");
+    });
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("is-visible");
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    document.querySelectorAll(".reveal").forEach((el) => observer.observe(el));
+
+    renderBottleFilters();
+    renderProducts();
+    populateOrderModels("Kategori Botol");
+  </script>
+</body>
+</html>
